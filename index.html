@@ -48,7 +48,7 @@ strong{font-weight:400;color:#ffd98a}
     <section id="pc">
       <p class="lead">Kutuyu açtın, diski okuttun, buraya kadar geldin. Gerisi gerçekten çok basit.</p>
       <a class="btn" id="indir" href="Ahmetin_Dunyasi.exe" download>Oyunu indir</a>
-      <p class="kucuk">Windows 10 ve 11 için, <span id="boy">1,7 MB</span></p>
+      <p class="kucuk">Windows 10 ve 11 için</p>
       <ol>
         <li>İnen dosyaya çift tıkla. Kurulum yok.</li>
         <li>Tarayıcı dosyayı tutarsa indirilenler listesinden <strong>Sakla</strong>'yı seç.</li>
@@ -87,8 +87,6 @@ strong{font-weight:400;color:#ffd98a}
     if(navigator.share) navigator.share({title:"Ahmet'in Dünyası",url:adres}).then(function(){d.textContent='Gitti. Şimdi bilgisayarında aç.';},function(e){if(!e||e.name!=='AbortError')kop();});
     else kop();
   };
-  // dosya boyutu gercek dosyadan okunur; okunamazsa yazili deger kalir
-  if(windows&&window.fetch) fetch('Ahmetin_Dunyasi.exe',{method:'HEAD'}).then(function(r){var n=+r.headers.get('content-length');if(r.ok&&n>1e5)$('boy').textContent=(n/1e6).toFixed(n<1e7?1:0).replace('.',',')+' MB';}).catch(function(){});
   if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   // acilis
   var a=$('ac'),bitti=false,son=function(){if(bitti)return;bitti=true;a.classList.add('git');setTimeout(function(){a.hidden=true;},500);};
